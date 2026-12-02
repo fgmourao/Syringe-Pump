@@ -39,7 +39,7 @@ A dedicated **Positioning** entry was added to the main menu (between *Cycle Mod
 * **Dual-speed operation:** short press → fine positioning; long press → fast positioning.
 * **Power efficiency:** Stepper driver is enabled only during active movement, reducing heat and electrical noise.
 * **Endstop safety:** Audible beep when a mechanical limit is reached; movement stops automatically.
-* **Real-time feedback:** Relative displacement displayed in millimeters on the LCD.
+* **Real-time feedback:** Relative displacement displayed in volume units on the LCD.
 
 > **Note:** This mode is intended for manual syringe alignment and fine adjustment prior to automated infusion.
 

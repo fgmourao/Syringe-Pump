@@ -9,6 +9,7 @@
   MODIFICATIONS BY: Flavio Mourao
   DATE:             Jan 08 2026
   BASED ON:         syringe_pump_0_9a.ino
+  LAST UPDATE:      Dec 02 2026
   ----------------------------------------------------------------
 
   CHANGE 1 — Lead screw pitch updated (MMPER360)
@@ -31,7 +32,7 @@
           Long press   -> coarse / fast positioning
       - Stepper driver is enabled only during movement
       - Audible beep when a mechanical endstop is reached
-      - Real-time display of relative displacement in millimeters
+      - Real-time display of relative displacement in millimeters or in selected volume units (mL or uL)
 
     Intended use: manual syringe alignment and fine positioning prior to microinjection procedures.
 
@@ -1087,7 +1088,7 @@ void positioningMode()
       buttonState = MEDIUMPRESS;
     }
 
-    // ----- Periodic position update on LCD -----
+    /*/ ----- Periodic position update on LCD ----- distance em mm
     static uint32_t nextUpdate = 0;
     if (millis() > nextUpdate)
     {
@@ -1102,6 +1103,28 @@ void positioningMode()
       lcd.print(mm, 3);
       lcd.print(F(" mm   "));
     }
+    */
+    // ----- Periodic position update on LCD ----- distance in volume
+    static uint32_t nextUpdate = 0;
+    if (millis() > nextUpdate)
+    {
+      nextUpdate = millis() + 200;
+
+      // Convert microsteps to nanoliters using syringe-calibrated 'coef' (steps/nL)
+      float vol_nL = (float)positioning_uSteps / (coef * NOFMICROSTEPS);
+
+      // Check selected volume unit in Settings -> Units -> Volume Units (0 = mL, 1 = uL)
+      uint8_t volUnitIndex = getElementNo(LINK2V);
+      float displayVol = (volUnitIndex == 0) ? (vol_nL / 1000000.0) : (vol_nL / 1000.0);
+
+      lcd.setCursor(0, 1);
+      lcd.print(F("Vol: "));
+      lcd.print(displayVol, 3);
+      lcd.print(F(" "));
+      lcd.print(items[items[LINK2V].button[RIGHT]].text);
+      lcd.print(F("   "));
+    }
+
 
     // Select speed based on press duration
     uint16_t stepDelay = STEP_DELAY_FINE;
