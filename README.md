@@ -7,7 +7,7 @@ This firmware is a modified version of the open-source syringe pump originally d
 
 The modifications listed below were made targeting improved motion smoothness, manual positional control, and operator safety during microinjection procedures.
 
-Updated: 01/2026 by Flavio Mourao
+Updated: 12/2026 by Flavio Mourao
 
 ---
 
@@ -101,5 +101,5 @@ Flavio Mourao (mourao.fg@gmail.com)
 Federal University of Minas Gerais, Brazil  
 
 Development started: January 2026  
-Last update: March 2026
+Last update: December 2026
 
